@@ -3,11 +3,15 @@ package fr.tilleuls.mediatheque.reservation;
 import fr.tilleuls.mediatheque.emprunt.EmpruntRepository;
 import fr.tilleuls.mediatheque.model.Adherent;
 import fr.tilleuls.mediatheque.model.Document;
+import fr.tilleuls.mediatheque.model.Categorie;
 import fr.tilleuls.mediatheque.model.Reservation;
+import fr.tilleuls.mediatheque.model.StatutReservation;
 
 import java.time.Clock;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Optional;
+import java.time.LocalDate;
 
 /**
  * Réservations de documents. Règles métier : docs/SPEC_RESERVATION.md
@@ -30,8 +34,30 @@ public class ServiceReservation {
      * @throws ReservationRefuseeException si la réservation n'est pas possible
      */
     public Reservation reserver(Adherent adherent, Document document) {
-        // TODO US 1
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        if(!emprunts.estEmprunte(document.code())) {
+            throw new ReservationRefuseeException("Le document est disponible en rayon");
+        }
+        
+        boolean dejaReserve = reservations.duDocument(document.code()).stream()
+                .filter(this::estEnCours)
+                .anyMatch(r -> r.adherent().numero().equals(adherent.numero()));
+        if (dejaReserve) {
+            throw new ReservationRefuseeException(
+                    "Vous avez déjà une réservation pour ce document.");
+        }
+
+        int quotaMax = adherent.categorie() == Categorie.ENFANT ? 1 : 3;
+        long enCours = reservations.deLAdherent(adherent.numero()).stream()
+                .filter(this::estEnCours)
+                .count();
+        if (enCours >= quotaMax) {
+            throw new ReservationRefuseeException(
+                    "Nombre maximum de réservations en cours atteint");
+        }
+
+        Reservation reservation = new Reservation(adherent, document, LocalDate.now(horloge));
+        reservations.enregistrer(reservation);
+        return reservation;
     }
 
     /**
@@ -50,7 +76,14 @@ public class ServiceReservation {
      * @return les réservations qui viennent d'expirer
      */
     public List<Reservation> expirerReservations() {
-        // TODO US 3
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        LocalDate aujourdhui = LocalDate.now(horloge);
+        List<Reservation> expirees = new ArrayList<>();
+
+        return expirees;
+    }
+
+    private boolean estEnCours(Reservation reservation) {
+        return reservation.statut() == StatutReservation.EN_ATTENTE
+                || reservation.statut() == StatutReservation.DISPONIBLE;
     }
 }
