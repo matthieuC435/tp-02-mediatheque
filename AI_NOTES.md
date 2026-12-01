@@ -23,16 +23,20 @@ décisions, pas un roman.
 
 | | Avant | Après |
 |---|---|---|
-| Couverture de lignes | | |
-| Score de mutation | | |
+| Couverture de lignes | 74 % | 74 % |
+| Score de mutation | 70 % | 73 % |
 
 **Mutants survivants**
 
 | Classe, ligne | Mutant | Tué par quel test, ou pourquoi il ne peut pas l'être |
 |---|---|---|
-| | | |
+| EmpruntRepositoryEnMemoire, ligne 29 | replaced boolean return with true | Tué par le_quota_d_un_adherent_n_impacte_pas_les_autres_adherents (ServiceEmpruntTest), qui met en jeu deux adhérents différents. |
+| CalculateurPenalites, ligne 29 | changed conditional boundary  | **Impossible à tuer (mutant équivalent) :** pour joursFacturables == 0, le calcul suivant fait tarif * 0, ce qui donne aussi 0.00. Les deux versions renvoient toujours le même résultat. |
+| CalculateurPenalites, ligne 40 | Replaced long addition with subtraction | Éliminé en retirant le + 1 erroné . |
 
 **Test proposé par l'IA, modifié ou rejeté :**
+- **Test rejeté :** Un test avec exactement 3 jours de retard proposé pour tuer le mutant de la ligne 29 (<= 0 en < 0).
+- **Pourquoi :** Ce cas était deja couvert, et 0 * tarif vaut toujours 0.00.
 
 ## MED-203 - Les réservations
 
