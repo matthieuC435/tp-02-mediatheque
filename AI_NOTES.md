@@ -1,7 +1,7 @@
 # AI_NOTES
 
-Nom :
-Outil(s) d'IA utilisé(s) : Copilot / ChatGPT / autre :
+Nom : Caillibot matthieu
+Outil(s) d'IA utilisé(s) : Gemini
 
 Pour chaque ticket, notez les prompts importants, ce que vous avez gardé, ce que vous
 avez rejeté ou modifié, et pourquoi. Quelques lignes suffisent : on cherche vos
@@ -10,15 +10,15 @@ décisions, pas un roman.
 ## MED-201 - La pénalité de Mme Lefèvre
 
 **Étape 1 (tests à partir du code)**
-- Prompt :
-- Résultat des tests :
+- Prompt : Voici une classe Java, peut tu m'écrire différent test pour cette classe en utilisant le framework Junit ?
+- Résultat des tests : 2 test ajouter,  Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, SUCCESS
 
 **Étape 2 (tests à partir de la spécification)**
-- Prompt :
-- Résultat des tests :
+- Prompt : Voici un fichier de spécification d'un projet java ainsi que le constructeur et la fonction 'calculer' de cette classe, peux tu m'écrire des test en JUnit 5 ? 
+- Résultat des tests : 2 tests Ajouter : Tests run: 20, Failures: 2, Errors: 0, Skipped: 0 ' expected 0.00 but was .. 
 
 **Pourquoi les tests de l'étape 1 étaient verts :**
-
+Sans spécifications, l'IA s'est basée uniquement sur le code et sa Javadoc et a cru que le jour supplémentaire était voulu et a écrit des tests qui validaient le bug. De plus, le test déjà présent. Sans règles métier, une IA teste uniquement ce que le code fait, et non ce qu'il devrait faire.
 ## MED-202 - Mesurer la force des tests
 
 | | Avant | Après |
