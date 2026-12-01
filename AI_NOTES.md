@@ -43,19 +43,45 @@ Sans spécifications, l'IA s'est basée uniquement sur le code et sa Javadoc et 
 **Cas listés sans IA**
 
 | Règle | Cas | Type (nominal, limite, erreur) |
-|---|---|---|
-| | | |
+|---|--- |---|
+| Réserver un document actuellement emprunté : acceptée | R1 | Nominal |
+| Réserver un document disponible en rayon : refusée | R1 | Erreur |
+| Réserver un document déja réservé par la même personne : refusée | R2 | Erreur |
+| Un adhérent adulte réserve un 4e document : refusée | R3 | Limite |
+| Un adhérent enfant réserve un 2e document : refusée | R3 | Limite |
+| Un document réservé passe status en attente | R4 | Nominal |
+| Un document réservé est servie dans l'ordre réservation | R4 | Nominal |
+| Rendre un document réservé : la plus ancienne réservation passe disponible | R5 | Nominal |
+| Calculer la date limite un jour ouvert : jour de retour + 3 jours | R6 | Nominal |
+| Date limite de retrait tombe un dimanche : reportée au mardi | R6 | Limite |
+| Date limite de retrait tombe un lundi : reportée au mardi | R6 | Limite |
+| Rendre un document sans réservation en attente : retourne en rayon | R7 | Nominal |
+| Retirer le document le jour de la date limite (incluse) : valable | R8 | Limite |
+| Vérifier la réservation le lendemain de la date limite : expire | R8 | Limite |
+| Expiration avec réservation suivante : passe disponible expiration + 3 jours | R9 | Nominal |
+| Expiration avec nouvelle date limite dimanche ou lundi : reportée au mardi | R9 | Limite |
+| Expiration sans réservation suivante en attente : document libéré | R9 | Limite |
 
 **Comparaison avec les tests générés par l'IA**
-- Trouvés par l'IA, pas par moi :
-- Trouvés par moi, pas par l'IA :
-- Règles supposées par l'IA, absentes de la spécification :
+- **Trouvés par l'IA, pas par moi :**
+  - Une réservation expirée libère le quota et permet de réserver à nouveau le même document (R2 et R3).
+  - Tester que le maximum autorisé (3 pour un adulte, 1 pour un enfant) passe bien avant le blocage (R3).
+  - Vérifier que l'exception contient un message d'erreur non vide.
+- **Trouvés par moi, pas par l'IA :**
+  - Expiration d'une réservation quand personne d'autre n'attend le document (R9).
+- **Règles supposées par l'IA, absentes de la spécification :**
+  - Une réservation « en cours » correspond aux statuts 'EN_ATTENTE' et 'DISPONIBLE'.
+  - Le fuseau horaire des dates est 'Europe/Paris'.
+  - Un étudiant a le même quota qu'un adulte (3 réservations).
 
 **Décisions validées par Nadia**
 
 | Question posée | Réponse de Nadia |
 |---|---|
 | | |
+
+Au lancement des tests IA ReservationTest sans implemanté ServiceReservation : Tests run: 15, Failures: 1, Errors: 14,
+
 
 ## MED-204 - Quality gate de mutation
 
